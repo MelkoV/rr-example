@@ -1,0 +1,18 @@
+version: "3"
+
+server:
+  command: "php psr-worker.php"
+
+http:
+  address: 0.0.0.0:8080
+  pool:
+    debug: true
+    num_workers: 4
+
+rpc:
+  listen: tcp://:6001
+
+# Do not use development mode in production
+logs:
+  level: debug
+  mode: development
